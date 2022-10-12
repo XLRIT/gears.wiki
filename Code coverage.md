@@ -2,7 +2,7 @@ It is very useful to know which parts of the source code you have executed (e.g.
 
 # Pre-requisites
 
-1. Download and unzip [JaCoCo](https://www.jacoco.org/jacoco/index.html) somewhere on your computer.
+1. Download and unzip [JaCoCo](https://www.jacoco.org/jacoco/index.html) somewhere on your computer (in this example we will use `c:\apps`).
    </br>_For this example we have used version _
 2. Generate and build your application (as described in [[Home]]).
 
@@ -12,11 +12,11 @@ In this document we are assuming Windows 10 as your operating system. It should 
 
 1. Open a command prompt
 2. Go to your project folder. 
-   </br> _In this example we are using C:\git\rabobank\gap_tool as an example folder_.
+   </br> _In this example we are using C:\git\some_client\some_tool as an example folder_.
 3. Execute the following commands:
 ```cmd
 set JACOCO_HOME=c:\apps
-set PROJECT=gap_tool
+set PROJECT=some_tool
 java -javaagent:%JACOCO_HOME%\jacocoagent.jar=destfile=target\jacoco.exec -jar target\%PROJECT%\target\%PROJECT%.jar
 
 ```

@@ -13,8 +13,8 @@ Part of the configuration is done in the `gears.json` which should be in the roo
 
 ```json
 {
-  "groupId": "nl.rabobank",
-  "projectName": "gap_tool",
+  "groupId": "nl.some_client",
+  "projectName": "some_tool",
   "projectVersion": "0.12.0-SNAPSHOT",
   "generatorVersion": "0.79",
   "files": {
@@ -59,8 +59,8 @@ gears:
   init:
     create-demo-users: true
   frontend:
-    name:               Gap Tool
-    theme:              rabobank
+    name:               Some Tool
+    theme:              some_client
     menu-overrides:     '{ "messages": false, "search": false, "admin": false, "reports": false }'
   document:
     output-dir:         C:\tmp
@@ -72,7 +72,7 @@ gears:
 
 spring:
   banner:
-    location:           classpath:banner-gaptool.txt
+    location:           classpath:banner-sometool.txt
   h2:
     console:
       enabled: true
