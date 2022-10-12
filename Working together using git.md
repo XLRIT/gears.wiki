@@ -16,7 +16,7 @@ This document describes the preferred way to work together with several team mem
 
 # 2. Prerequisites
 
-1. As described in [Home](Home.md).
+1. As described in [[Home]].
 2. Install VS Code extension [Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph).
 
 # 3. Steps

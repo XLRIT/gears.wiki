@@ -17,7 +17,7 @@ When you are new to using GEARS you first need to get started. This is described
 
 # 3. How to configure GEARS and the generated application
 
-This is described in [How to configure the GEARS generator](./Configure%20GEARS%20generator.md)
+This is described in [[Configure GEARS generator]].
 
 # 4. How to generate, build and start the application
 

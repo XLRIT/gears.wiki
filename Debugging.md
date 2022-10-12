@@ -32,4 +32,4 @@ _Your application should start and you will see logging in the Terminal pane of 
 
 ![](img/2021-12-28-18-09-00.png)
 
-- In [Home](Home.md) the setting `graphql.servlet.async-timeout` is described. While debugging you may want to set this to a rather high value. 
+- In [[Home]] the setting `graphql.servlet.async-timeout` is described. While debugging you may want to set this to a rather high value. 

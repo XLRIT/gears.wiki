@@ -22,7 +22,7 @@ And the last thing to say before we start is that it is common to use query vari
 
 # 3. Prerequisites
 
-1. You have at least one case up and running as described in [Home](Home.md). We'll use the [leave_of_absence](https://gitlab.com/xlrit/demo_cases/leave_of_absence) demo case as an example.
+1. You have at least one case up and running as described in [[Home]]. We'll use the [leave_of_absence](https://gitlab.com/xlrit/demo_cases/leave_of_absence) demo case as an example.
 2. You have installed the [GraphQL Playground](https://www.electronjs.org/apps/graphql-playground) or an equivalent GraphQL development environment. 
 3. In the current version of the GEARS runtime (0.88) it is required to add the following to the `application.yml` file (if not the GraphQL Playground will not be able to communicate with the GraphQL API of the runtime, due to [CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)):
 

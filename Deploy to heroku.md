@@ -8,7 +8,7 @@ The cloud platform [Heroku](https://www.heroku.com/home) provides "Free & Hobby"
 
 # 1. Prerequisites
 
-- All GEARS prerequisites as described [here](Home.md)
+- All GEARS prerequisites as described in [[Home]].
 - A GEARS generated and built application that you tested locally so you know it should work. We'll use [order_products](https://gitlab.com/xlrit/demo_cases/order_products) as an example application.
 - A Heroku account which you can get from https://www.heroku.com/
 - The [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli#download-and-install) downloaded and installed.
