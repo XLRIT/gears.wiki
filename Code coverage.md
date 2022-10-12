@@ -4,7 +4,7 @@ It is very useful to know which parts of the source code you have executed (e.g.
 
 1. Download and unzip [JaCoCo](https://www.jacoco.org/jacoco/index.html) somewhere on your computer.
    </br>_For this example we have used version _
-2. Generate and build your application (as described in [Home](Home.md)).
+2. Generate and build your application (as described in [[Home]]).
 
 # Start coverage analysis
 
@@ -24,8 +24,8 @@ _This will start the generated/build application but will also attach the JaCoCo
 
 # Load data, run tests or simply use the application
 
-1. Load test data (as described in [Home](Home.md)).
-2. Run test scenario's (as described in [Home](Home.md)).
+1. Load test data (as described in [[Home]]).
+2. Run test scenario's (as described in [[Home]]).
 3. Or use the application in any way you like
 
 _By simply running test scenario's and using the application the JaCoCo agent is seeing which parts of the source code is actually being covered. It will create a file with that coverage data. In this example we have told the JaCoCo agent to create a file `target\jacoco.exec`._
