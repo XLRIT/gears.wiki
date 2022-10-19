@@ -187,7 +187,7 @@ However, if you think about it, one order line can of course only be part of one
     ORDER        : ORDER optional
 ```
 You just added a relational attribute from ORDER_LINES to ORDER. Let's see what happens when you generate this.
-8. Do a **GEARS:Generate** and a **GEARS:Show Diagrams** and take a look at the **<u>Project Diagrams</u>**. Do you remember from [03_Create_first_working_app](./03_Create_first_working_app.md) that the entities you specifiy are blue? They should now look like this:
+8. Do a **GEARS:Generate** and a **GEARS:Show Diagrams** and take a look at the **<u>Project Diagrams</u>**. Do you remember from [GS_03_Create_first_working_app](./03_Create_first_working_app.md) that the entities you specifiy are blue? They should now look like this:
 
 ![](img/2022-07-24-16-04-54.png)
 
