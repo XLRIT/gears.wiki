@@ -55,8 +55,8 @@ You can also open a project from the _Windows Explorer_ by right clicking on the
 {
   "projectName": "getting_started",
   "projectVersion": "0.1-SNAPSHOT",
-  "generatorVersion": "1.6.0",
-  "runtimeVersion": "1.5.4",
+  "generatorVersion": "1.6.6",
+  "runtimeVersion": "1.6.7",
   "runnerVersion": "0.22",
   "generatorOptions": {
     "enableStartForms": true,
@@ -64,6 +64,7 @@ You can also open a project from the _Windows Explorer_ by right clicking on the
   },
   "plugins": [
     "com.xlrit.gears.runtime:gears-runtime-plugin-jasper",
+    "com.xlrit.gears.runtime:gears-runtime-plugin-xdocreport",
     "com.xlrit.gears.runtime:gears-runtime-plugin-mail"
   ]
 }
@@ -75,7 +76,7 @@ Most should be clear because it is only saying which version you are using. In m
 |`"projectVersion": "0.1-SNAPSHOT",`| version of the app you are making. The `-SNAPSHOT` indicates your actively developing this app and not releasing it to the world. |
 |`"enableStartForms": true,`        | When set to `true` the process only starts after the user has filled in and submitted the first task. When set to `false` the process first starts and then the first form is opened. It is best to keep this to `true`. |
 |`"tableNamePrefix": "GS"`          | Each database table that GEARS creates for you, will start with this prefix followed by an underscore. Later you will see that this makes it easier to find your "own" tables. You can choose anything you like but it is often an abrieviation of the name of the system. So in this case your system is called "**G**etting **S**tarted", so the prefix is **GS**. |
-|`"plugins": [`                     |  |
+|`"plugins": [`                     | Extra functionality can be added in the form of plugins. For instance `jasper` is for creating fancy reports, `xdocreport` is for creating docx and pfd files from docx templates and `mail` is for (you guessed it) creating and sending e-mails. You will learn about those later when you follow this getting started. |
 
 
 3. Right click on the subfolder `resources` and choose **New File** to add the following file to to your project:

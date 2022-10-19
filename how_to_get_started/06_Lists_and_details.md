@@ -21,40 +21,45 @@ We can now specifiy a lot of functionality at once, all based on the specificati
 2. In that `defs` folder create a new file called `orders.yml` and fill it with the following content:
 ```yml
 lists:
-  - key:    orders
+  - key:    my_orders 
     entity: ORDER
     detail: order
-    label:  All orders
+    label:  My orders
+    filter: CREATOR == current_user()
     fields:
-      - key:   deliveryAddress
-        path:  deliveryAddress
-        label: Delivery address
+      - key:   modified_at
+        path:  modified_at
+        label: Changed at
+      - key:   delivery_address 
+        path:  delivery_address
+        label: Delivery address 
 
 details:
-  - key:    order
-    label:  Order
+  - key:    order 
+    label:  Order 
     entity: ORDER
     sections:
-      - key:   main
+      - key:   order_details 
         type:  group
-        label: Basic info
+        label: Order details
         fields:
-          - key:   deliveryAddress
-            path:  deliveryAddress
-            label: Delivery address
           - key:   modified_at
-            path:  modifiedAt
+            path:  modified_at
+            
             label: Changed at
-          - key:   modifier
-            path:  modifier.username
+          - key:   delivery_address
+            path:  delivery_address
+            label: Delivery address
+          - key:   modifier_username
+            path:  MODIFIER.username
             label: Changed by
       - key:   lines
         type:  list
         label: Order lines
-        path:  lines
+        path:  LINES
         fields:
           - key:   product_name
-            path:  product.name
+            path:  PRODUCT.name
             label: Product
           - key:   quantity
             path:  quantity
@@ -64,22 +69,19 @@ It's all pretty straight forward but some explanation is required:
 |Line                      |Explanation
 |----                      |-----------
 |`lists:`                  |Start of specifications of lists
-|`- key:    orders`        |Unique name for this item. In this case a unique name for this list. Note that keys for items under `fields` currently cannot contain periods, so we use underscores.
+|`- key:    my_orders`     |Unique name for this item. In this case a unique name for this list. Note that keys for items under `fields` currently cannot contain periods, so we use underscores.
 |`entity: ORDER `          |Single name of the entity (as in `LDM.sn`)
-|`detail: order `          |Which detail screen will be opened if the users clicks on a row in this list.
-|`label:  All orders`      |Name of the list as will be shown in the app
+|`detail: order `          |A reference to the `key` of the detail screen that will be opened if the users clicks on a row in this list.
+|`label:  My orders`       |Name of the list as will be shown in the app
 |`fields:`                 |Start of a list of which fields should be shown
-|`path:  deliveryAddress ` |Name of the attribute (as in `LDM.sn`) that should be shown (but in [camelCase](https://en.wikipedia.org/wiki/Camel_case))
+|`path:  delivery_address `|Which info should be shown. Can be a name of the attribute of the current `entity` or a path to an attribute you can make from the current `entity` (as in `LDM.sn` or as in the [default entities and attributes](https://gitlab.com/xlrit/gears/generator/-/blob/master/src/main/resources/gears/default_entities.sn)).
 |`details:`                |Start of specifications of detail screens
 |`sections: `              |Start of the sections of this detail screen.
 |`type:  group`            |Type of each section can be either group (of fields) or list
-|`path:  modifiedAt`       |A default out-of-the box attribute but in camelCase.
-|`path:  modifier.username`|Username of the `USER` that is the `MODIFIER` of this `ORDER`
-|`path:  lines `           |`LINES` (of this `ORDER`)
 
 Now you have specified an order list as well as an order detail screen. But we also need a way to specify how this list can be shown. That can be done by overriding the default menus in the GEARS created application with a new menu structure. This how you do it:
 
-3. Under folder `resources` create a file called `menu.json` and fill it with this content:
+1. Under folder `resources` create a file called `menu.json` and fill it with this content:
 ```json
 [
     {
@@ -146,12 +148,12 @@ As you can see, the user **admin** is also able to see the list of all orders. O
 
 5. Under the line you just changed add the following new line:
 ```yml
-    filter: creator == current_user()
+    filter: CREATOR == current_user()
 ```
 
-> This is the first time you are using a "function". In this example the function `current_user()` . In your requirements files (the `specs/*.sn` files) many different functions which are described [here](https://docs.google.com/document/d/1BF1Dj4ri55FIFwNq4oYdSJ1XdXootwkb3axB0hPiVJM/edit#heading=h.fyqpjrwdqmfn). We'll start using a lot more in the rest of this getting started.
->
-> It is also good to know that in the list/detail specification files (the `defs/*.yml` files) not all functions are currently supported. More will be added in future versions of GEARS.
+> This is the first time you are using a "function". In this example the function `current_user()` . In your requirements files (the `specs/*.sn` files) you can use many different functions which are described [here](https://docs.google.com/document/d/1BF1Dj4ri55FIFwNq4oYdSJ1XdXootwkb3axB0hPiVJM/edit#heading=h.fyqpjrwdqmfn). 
+
+> Not all of them are already implemented for these list and detail `yml` files but we'll add more in the near future. In the rest of this getting started you will learn to use more of these functions. 
 
 6. Do a **GEARS:Copy Resources**, **GEARS:Run Application**, **GEARS:Load data**.
 7. Open the application and log in as user `demo` and create 2 orders and click on menu **My orders** to see the orders this users has just created. This list should contain those 2 orders.
@@ -168,6 +170,8 @@ lists:
     entity: PRODUCT
     detail: product
     label:  Products
+    search:
+      - name
     fields:
       - key:   product_name
         path:  name
@@ -199,23 +203,24 @@ details:
         fill:
           deliveryAddress: "'Some example address'"
           lines:
-            - product:           "id"
-              quantity:          "1"
-            - product:           "id"
-              quantity:          "2"
+            - product:  "id"
+              quantity: "1"
+            - product:  "id"
+              quantity: "2"
 ```
 Here is the explanation of the things that are new (the `links:` part):
 |Line                                                 |Explanation
 |----                                                 |-----------
+|`search:`                                            | All paths from this `entity` to a text field you want to be able to search on. It can be any path even if you did not add it as a field. A `search` can only be part of `lists:`
 |`links:`                                             |Start of all links. Links can only be part of `details:`
 |`- key: order`                                       |Unique key for this link.
 |`ref: process:sales.products.order`                  |Reference to the key (`sales.products.order`) of the `process` you want to start with this link.
 |`label: Order products`                              |Name of the link as will be shown in the app.
 |`fill:`                                              |Start of how the first form of the process will be filled.
-|`deliveryAddress: "'Some example address'"`          |Fills field `delivery_address` (in camelCase, so `deliveryAddress`) with an **SNEL** expression between double quotes (`"..."`). In this case a simple text value `'Some example address'`.
+|`deliveryAddress: "'Some example address'"`          |Fills field `delivery_address` (but in camelCase, so `deliveryAddress`) with the value that comes forth when executing the **SNEL** expression that is between double quotes (`"..."`). In this case a simple text value `'Some example address'`.
 |`lines:`                                             |fills field `LINES` in `Order products.sn`) (but in camel case, so `lines`).
-|`- product: "id"`                                    |Because `lines` is a list, we can provide a list, so indented one level deeper and starting with a hypen (`-`) then followed by the name of the attribute to fii=ll. In this case `product` which in turn is with a **SNEL** expression. In this case `id`. This `id` in turn refers to one of the default attributes GEARS creates (as described in [03_Create_first_working_app](./03_Create_first_working_app.md)). Attributes that result in a drowdown list box in the app, should always be filled with `id`'s.
-|&nbsp; &nbsp; `quantity: "1"`                                      |quantity will simply be filled with the value `1`.
+|`- product: "id"`                                    |Because `lines` is a list, we can provide a list, so indented one level deeper and starting with a hypen (`-`) then followed by the name of the attribute to fill. In this case `product` which in turn is by executing a **SNEL** expression. In this case `id`. This `id` in turn refers to a default attributes that GEARS creates (as described in [03_Create_first_working_app](./03_Create_first_working_app.md)). Attributes that result in a drowdown list box in the app, should always be filled with `id`'s.
+|&nbsp; &nbsp; `quantity: "1"` |quantity will simply be filled with the value `1`.
 |`- product: "id"` <br> &nbsp; &nbsp; `quantity: "2"`|This will add another entry of the same product but with quantity `2`.
 
 > **SNEL** stands for SMART Notation Expression Language. Currently that is a subset SMART notation expressions you can use to specify values with. We'll explain and start using more of that later.

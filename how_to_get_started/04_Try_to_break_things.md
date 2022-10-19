@@ -12,7 +12,7 @@ In this part of the getting started we are going to make you break things and ca
 - [8. Conclusion](#8-conclusion)
 # 2. Get a build error
 
-Getting a build error does not happen that often. If it does you have good reason to send a bug to XLRIT so they can fix it. As an insider I know that version 1.6.0 still has a bug that will cause a compilation error. Let's trigger it:
+Getting a build error does not happen that often. If it does you have good reason to send a bug to XLRIT so they can fix it. As an insider I know that version 1.6.6 still has a bug that will cause a compilation error. Let's trigger it:
 
 1. In the file `Order products.sn` change the following line:
 ```
@@ -31,7 +31,7 @@ results in:
 
 ![](img/2022-07-23-17-02-24.png)
 
-Although so far all seems fine, this will be a problem in version 1.6.0. This is because exactly the same result is produced twice. When this issue is fixed this will of course not be a problem, but in 1.6.0 it is and it will become apparent if we try to build it. 
+Although so far all seems fine, this will be a problem in this version of GEARS. This is because exactly the same result is produced twice. When this issue is fixed this will of course not be a problem, but in the current version it is and it will become apparent if we try to build it. 
 
 3. Do a **GEARS:Build**. As you can see this causes Build errors.
 

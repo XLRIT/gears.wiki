@@ -1,6 +1,7 @@
 # 1. Table of contents
 - [1. Table of contents](#1-table-of-contents)
 - [2. This what you should install:](#2-this-what-you-should-install)
+- [(Windows Only) Choose CMD as Terminal in VS Code](#windows-only-choose-cmd-as-terminal-in-vs-code)
 - [3. Add/Change environment variables:](#3-addchange-environment-variables)
 - [4. Verify if you arranged the pre-requisites](#4-verify-if-you-arranged-the-pre-requisites)
 - [5. Get a Git account](#5-get-a-git-account)
@@ -21,11 +22,21 @@ During the installation of OpenJDK you must choose the options **Add to PATH**, 
 - **Git**: click https://gitforwindows.org/, download and install it. You should not have to change any settings during installation. 
 - **Visual Studio code (VS code)**: click https://code.visualstudio.com/download. Download the **User installer 64 bit** and do a standard installation, but during this standard installation also check both **Add "Open with Code** actions.
 - **GEARS Language Support**: click https://marketplace.visualstudio.com/items?itemName=edwin-hendriks.vscode-gears. Then click the **Install** button. The first time you do this it will inform you that you need VS Code. You can simply acknowledge that message and continue. Next click the button **Open Visual Studio Code** to complete the installation.
-- **GEARS tools**: which is the **Generator** (`gears-generator-assembly-1.6.0.jar`) and the **Scenario runner** (`gears-runner-assembly-0.22.jar`). These .jar files should be on your computer somewhere. We will be assuming in a folder called `C:\XLRIT\GEARS`. These jar files cannot be found on the internet but must be given to you by someone of XLRIT. 
+- **GEARS tools**: which is the **Generator** (`gears-generator-assembly-1.6.6.jar`) and the **Scenario runner** (`gears-runner-assembly-0.22.jar`). These .jar files should be on your computer somewhere. We will be assuming in a folder called `C:\XLRIT\GEARS`. These jar files cannot be found on the internet but must be given to you by someone of XLRIT. 
+
+# (Windows Only) Choose CMD as Terminal in VS Code
+
+Recently VS Code has choosen Powershell as their default terminal on Windows. However, the VS Code GEARS Extension works with the previous default, which is the Windows Command Promp (CMD). The default Terminal can be set to CMD like this:
+
+1. Open VS Code
+2. Press **F1**, 
+3. Type `terminal default` 
+4. Choose **Terminal: Select Default Profile**
+5. Choose **Command Prompt....**
 
 # 3. Add/Change environment variables:
 
-The final step is to add environment variables. You can do that by
+The final step is to add environment variables. You can do that by:
 
 1. pressing the **Windows** key and typing **Environment**, 
 2. then clicking **Edit the system environment variables**`. 
@@ -52,7 +63,7 @@ To verify if you arranged the pre-requisites correctly you can do the following:
 | ------- | ---------------- |
 | `javac --version` | `javac 16.0.2` |
 | `mvn --version` | `Apache Maven 3.8.6` followed by some more information |
-| `java -jar "%GEARS_RELEASES%"\gears-generator-assembly-1.6.0.jar -v` | `Running GEARS Generator 1.6...` </br> `Unknown command line option: -v` |
+| `java -jar "%GEARS_RELEASES%"\gears-generator-assembly-1.6.6.jar -v` | `Running GEARS Generator 1.6...` </br> `Unknown command line option: -v` |
 
 # 5. Get a Git account
 
