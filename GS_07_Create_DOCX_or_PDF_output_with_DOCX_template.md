@@ -7,11 +7,13 @@ Let's try to add a document, say an invoice, as one of the results of the order 
 - [1. Table of content](#1-table-of-content)
 - [2. Specify the information that should be in the document](#2-specify-the-information-that-should-be-in-the-document)
 - [3. Create a DOCX template](#3-create-a-docx-template)
-- [4. Adding formatting](#4-adding-formatting)
-- [5. Tidy up and commit/sync your work](#5-tidy-up-and-commitsync-your-work)
-- [6. Do it yourself](#6-do-it-yourself)
-  - [6.1. Situation: You already have a process to Enlist in special courses](#61-situation-you-already-have-a-process-to-enlist-in-special-courses)
-  - [6.2. Assignment: Create a list and detail for this and add a link](#62-assignment-create-a-list-and-detail-for-this-and-add-a-link)
+- [4. Add Documents to the main menu](#4-add-documents-to-the-main-menu)
+- [5. Try out the result](#5-try-out-the-result)
+- [6. Adding formatting](#6-adding-formatting)
+- [7. Tidy up and commit/sync your work](#7-tidy-up-and-commitsync-your-work)
+- [8. Do it yourself](#8-do-it-yourself)
+  - [8.1. Situation: You already have a process to Enlist in special courses](#81-situation-you-already-have-a-process-to-enlist-in-special-courses)
+  - [8.2. Assignment: Create a list and detail for this and add a link](#82-assignment-create-a-list-and-detail-for-this-and-add-a-link)
 
 # 2. Specify the information that should be in the document
 
@@ -95,7 +97,8 @@ All errors should be gone now. Time to create a DOCX template.
 
 I assume that you know how to create a MS Word document using MS Word, so no explanation about that. Here is what you need to do:
 
-1. Create a MS Word document that looks a bit like this but leave out the parts that start with **<<** and end with **>>**. Those are merge fields and I'll explain how to add these in the next steps:
+1. Create a subfolder called `templates` in the folder `resources`. 
+2. Create a MS Word document called `invoice.docx` in this `templates` folder that looks a bit like this but leave out the parts that start with **<<** and end with **>>**. Those are **Merge Fields** and I'll explain how to add these in the next steps:
 ![](img/2022-10-20-14-23-08.png)
 
 2. For every merge field:
@@ -120,11 +123,65 @@ Field name | Explanation
 `@after-row#end` | each repetition ends with this merge field.
 `$grand_total` | same as explained for `$buyer_name`
 
-# 4. Adding formatting
+# 4. Add Documents to the main menu
 
-TODO
+In the current application we only have menu items for **Start**, **My orders** and **Products**. We'll have to add **Documents** as well to be able to access the documents the application will create. Follow these steps:
 
-# 5. Tidy up and commit/sync your work
+1. In file `menu.json` add the following text right after the last closing curly brace `}`:
+```
+,
+    {
+      "key":  "documents",
+      "ref":  "default:documents"
+    }
+```
+And that is it. We have now added this default menu item. As it is default this menu item will already have its own icons. You therefore do not have to provide any icons.
+
+# 5. Try out the result
+
+Let's see what the result looks like:
+
+1. Do a **GEARS: Copy Resources**.
+
+This is the first time you are using the Copy Resources build task of the VS Code GEARS extension. This task will only copy the content of the `resources` to the sources that GEARS generated earlier when you did a **GEARS: Generate**.
+
+2. Do **GEARS: Run application** and a **GEARS:Load data** and execute the process **Order products**.
+3. Click menu **Documents** an click on the extra document that should be created just now.
+
+The result should look a bit like this:
+
+![](img/2022-10-20-18-37-20.png)
+
+It already looks pretty good. But as you can see, we may want to adjust the way the order date looks like and the way the currencies look like. We'll do that in the next chapter. 
+
+# 6. Adding formatting
+
+For now the best way is to change the formatting in the `.sn` files where we define the information that should be in the document. Let's do that now:
+
+1. In file `documents.sn` make the following changes:
+
+Old | New | Explanation
+--- | --- | -----------
+`ORDER.created_at` | `to_text(ORDER.created_at, 'eeee d MMMM uuuu','nl')` | We use the very powerfull `to_text` function (as described in[ SN3 functions](https://docs.google.com/document/d/1BF1Dj4ri55FIFwNq4oYdSJ1XdXootwkb3axB0hPiVJM/edit#)) to format the `ORDER.created_at` timestamp to a nice looking date in a Dutch (`nl`) format. I strongly advise you to full read about this powerful function because it can do an awefull lot without much effort.
+`ORDER.total` | `"to currency {ORDER.total}"` | Because we have multiple pieces of information that are currencies, it is a good idea to use one definition that formats these currencies the same way. This is were we use this one definition for `ORDER.total`.
+`L.PRODUCT.price` | `"to currency {L.PRODUCT.price}"` | Ditto but now for `L.PRODUCT.price`
+`L.total` | `"to currency {L.total}"` | Ditto but now for `L.total`
+
+2. At the end of the file `documents.sn` add the following definition:
+```
+
+"to currency {c}" =
+    to_text(c, '€ #,###','NL')
+```
+3. Do **GEARS: Run application** and a **GEARS:Load data** and execute the process **Order products**.
+4. Click menu **Documents** an click on the extra document that should be created just now.
+
+The resulting document should now look a bit like this:
+
+![](img/2022-10-21-12-24-41.png)
+
+As you can see the values have been formatted nicely. 
+# 7. Tidy up and commit/sync your work
 
 Same as you did at the end of [](./03_Create_first_working_app.md) but in short:
 1. Kill all tasks
@@ -132,15 +189,15 @@ Same as you did at the end of [](./03_Create_first_working_app.md) but in short:
 3. Click the blue **Commit** button
 4. Click the blue **Sync Changes** button. 
 
-# 6. Do it yourself 
+# 8. Do it yourself 
 
 Let's expand an existing process to also produce a nice PDF document as proof that parents have enlisted students in special courses. 
 
-## 6.1. Situation: You already have a process to Enlist in special courses
+## 8.1. Situation: You already have a process to Enlist in special courses
 
 You should already have a process to enlist in special courses as yoou created in the assignment [](./05_Create_multiple_results.md).
 
-## 6.2. Assignment: Create a list and detail for this and add a link
+## 8.2. Assignment: Create a list and detail for this and add a link
 
 Go ahead and:
 - Add a new result to this procesing, being an overview of the special courses that were enlisted during this process. 
