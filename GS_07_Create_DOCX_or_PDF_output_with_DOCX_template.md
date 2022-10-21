@@ -10,6 +10,7 @@ Let's try to add a document, say an invoice, as one of the results of the order 
 - [4. Add Documents to the main menu](#4-add-documents-to-the-main-menu)
 - [5. Try out the result](#5-try-out-the-result)
 - [6. Adding formatting](#6-adding-formatting)
+- [Good to know about DOCX to PDF conversion](#good-to-know-about-docx-to-pdf-conversion)
 - [7. Tidy up and commit/sync your work](#7-tidy-up-and-commitsync-your-work)
 - [8. Do it yourself](#8-do-it-yourself)
   - [8.1. Situation: You already have a process to Enlist in special courses](#81-situation-you-already-have-a-process-to-enlist-in-special-courses)
@@ -181,6 +182,15 @@ The resulting document should now look a bit like this:
 ![](img/2022-10-21-12-24-41.png)
 
 As you can see the values have been formatted nicely. 
+
+# Good to know about DOCX to PDF conversion
+
+Converting a DOCX file to a 100% matching PDF is inherently complex and has not been resolved fully by the open sources community yet. 
+
+Most of the time this is not a big deal. For instance if you take a close look at your DOCX template you will see that the text in the header of the table is slightly higher versus the same text in the PDF document. It is often not worth it to try to fix this. 
+
+But if a client is hellbound on a document having exact measurements with millimeters accuracy, then we may have to use a different approach (for instance with [Jaspersoft Studio](https://community.jaspersoft.com/project/jaspersoft-studio) which will be explained somewhere else in the GEARS Wiki).
+
 # 7. Tidy up and commit/sync your work
 
 Same as you did at the end of [](./03_Create_first_working_app.md) but in short:
