@@ -44,6 +44,8 @@ It is usually not a good idea that multiple persons are working in the same bran
 
 _Preferred convention for feature branches is `feature/name_of_feature`_.
 
+> It is recommend to set a default branch prefix like this: press **CTRL+,** and search for **branch prefix**. Set the **Git: Branch Prefix** to value `feature/`.
+
 ## 3.3. Make changes and test them
 
 I won't tell you how, because that is up to you, but it will involve creating new files or changing/deleting existing ones. 
@@ -106,6 +108,10 @@ _With "Rebase" we include all changes that others have added to the main branch 
 * _Easy to include work from others into your own feature branch_
 * _Easy to merge your work back to the main branch after you are done with your feature,_
 * _Easier to read/understand the commit history (as shown in the git graph)._
+
+> Before you start you need to enable force push in VS Code. Do do that press **CTRL+,** (Settings), search for **force push**, and enable **Git: Allow Force Push**:
+
+![](img/2022-10-28-14-30-09.png)
 
 Follow these steps:
 
