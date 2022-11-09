@@ -157,7 +157,7 @@ _In the example I just described you resolved just one change to just one file i
 _When you are done with your feature and you have tested everything you can now merge your work back to the main branch:_
 
 1. From VS Code \ Git Graph click the ![](img/2022-05-06-16-14-57.png) (Fetch from Remote(s)) icon. If changes have been committed to the main branch in the mean time, simply do another rebase as described in the previous section.
-2. Double click on `main|origin`. _This will checkout the main branch_.
+2. Double click on `origin/main`. _This will checkout the main branch_.
 3. Right click on `some_feature` branch icon (**NOT THE COMMIT MESSAGE**) and choose **Merge into current branch**. _You should get the following message._
 
 ![](img/2022-05-06-10-57-39.png)
