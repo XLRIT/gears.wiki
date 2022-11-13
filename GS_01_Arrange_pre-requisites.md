@@ -44,7 +44,7 @@ The final step is to add environment variables. You can do that by:
 
 ![](img/2022-07-16-15-23-39.png)
 
-1. Under heading **System variables** click either **Edit** (if the environment variable already exists) or click **New** if it does not exist and make the following changes to them:
+4. Under heading **System variables** click either **Edit** (if the environment variable already exists) or click **New** if it does not exist and make the following changes to them:
 
 | Environment variable | Value |
 | -------------------- | ----- |

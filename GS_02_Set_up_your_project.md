@@ -127,6 +127,18 @@ spring:
 ```
 You can jump into more info about these files which can be found in [configure GEARS generator](../Configure%20GEARS%20generator.md) but you can also continue this "Getting started" in which all of these things will be explained.
 
+And for those that are a bit lazy: here is a script you can copy paste in a (git) bash terminal (which you can open from VS Code with **F1 -> Terminal: Create New Terminal (with Profile)** and choose **Git Bash**):
+```bash
+mkdir data
+mkdir resources
+mkdir scenarios
+mkdir specs
+printf '{\n  "projectName": "getting_started",\n  "projectVersion": "0.1-SNAPSHOT",\n  "generatorVersion": "1.6.6",\n  "runtimeVersion": "1.6.7",\n  "runnerVersion": "0.22",\n  "generatorOptions": {\n    "enableStartForms": true,\n    "tableNamePrefix": "GS"\n  },\n  "plugins": [\n    "com.xlrit.gears.runtime:gears-runtime-plugin-jasper",\n    "com.xlrit.gears.runtime:gears-runtime-plugin-xdocreport",\n    "com.xlrit.gears.runtime:gears-runtime-plugin-mail"\n  ]\n}' > gears.json
+printf "gears:\n  frontend:\n    name:               Getting started\n  init:\n    create-demo-users:  true\n  testing:\n    enabled:            true\n  mail:\n    enabled:            true\n    cron:               0/10 * * ? * * *\nspring:\n  banner:\n    location:           classpath:banner.txt\n  datasource:\n    url:                'jdbc:h2:mem:gears;DB_CLOSE_ON_EXIT=FALSE'" > resources/application.yml
+printf "\n███████╗██╗   ██╗███╗   ██╗    ███████╗████████╗ █████╗ ██████╗ ████████╗███████╗\n██╔════╝██║   ██║████╗  ██║    ██╔════╝╚══██╔══╝██╔══██╗██╔══██╗╚══██╔══╝██╔════╝\n█████╗  ██║   ██║██╔██╗ ██║    ███████╗   ██║   ███████║██████╔╝   ██║   ███████╗\n██╔══╝  ██║   ██║██║╚██╗██║    ╚════██║   ██║   ██╔══██║██╔══██╗   ██║   ╚════██║\n██║     ╚██████╔╝██║ ╚████║    ███████║   ██║   ██║  ██║██║  ██║   ██║   ███████║\n╚═╝      ╚═════╝ ╚═╝  ╚═══╝    ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝\n\n" resources/banner.txt
+```
+> Note that for new projects (like the one you will do yourself) you can use this trick to get started a bit quicker.
+
 # 4. Do it yourself
 
 Of course the best way to try if you've learned some skills is to create a system on your own. And that is exactly what I am asking you to do now. Here is the situation and you assignment:
