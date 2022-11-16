@@ -204,33 +204,47 @@ Great! you have just succesfully created an application that apparently does som
 
 Most of the results are stored in a database. Let's see what was stored:
 
-1. In an internet browser (e.g. Chrome) go to http://localhost:8080/h2-console. You should get a screen like this (and if not change the values to match the screenshot below because if you don't it won't work; the first time you do this the field **JDBC URL** must be changed to `jdbc:h2:mem:gears`):
-![](img/2022-07-23-15-19-04.png)
+1. Open DBeaver. 
+2. If you have not yet created a connection to the H2 Database you must create one:
+    - click menu **Database -> New Database Connection**
+    - search for/select **H2 Embedded V.2** and click button **Next**
+    - Set the following fields:
 
-2. Click button **Connect**. The result should look a bit like this:
+Field | Value
+----- | -----
+Connect by | URL
+JDBC URL | `jdbc:h2:tcp://localhost:9092/mem:gears`
+Username | `sa`
 
-![](img/2022-07-23-15-23-09.png)
+3. Finish creating the connection like this:
+      - Click button **Test**
+      - If you get a message telling you the database driver is not yet downloaded and installed, simply click the **Download** button and once done repeat the **Test**. The connection test should say you are connected
+![](img/2022-11-16-13-15-27.png)
+      - Click buttons **OK** and **Finish**
 
-In the left there is a list of all the tables of the system. Quite a lot as you can see and those provide all sorts of functionality out of the box for any GEARS application. But you are of course interested in the tables that start with that prefix. Can you remember the (getting started) `GS` prefix which you specified during [](./02_Set_up_your_project.md)? 
+In the left side of DBeaver you now should have a new database connection called **H2 Embedded V.2**.
 
-3. In the left pane search for the (only) table called GS_ORDER and click on it. In the right top "SQL edit pane" the following SQL statement is shown:
-```sql
-SELECT * FROM GS_ORDER 
-```
+4. Expand it until you see all tables. It should look like this:
 
-> SQL stands for Structured Query Language and is the most famous language that is used to read from a database. The `SELECT` statement is the most used statement to do that. It simply reads the content of the table GS_ORDER.  
+![](img/2022-11-16-13-24-10.png)
 
-4. Press **CTRL+ENTER** to execute this SQL statement. The content of the table should look a bit like this:
+There are quite a lot of tables and many provide all sorts of functionality out of the box for any GEARS application. But you are of course interested in the tables that start with that prefix. Can you remember the (getting started) `GS` prefix which you specified during [](./02_Set_up_your_project.md)? 
+
+5. In the left pane search for the table called GS_ORDER. Right click on it and choose **View table (F4)**. 
+6. In the right pane click tab **Data**:
+
+The content of the table is shown and it should look a bit like this:
 
 | ID_   | CREATED_AT_   | MODIFIED_AT_   | PRODUCT_NAME_   | QUANTITY_   | CREATOR_ID_   | MODIFIER_ID_   |
 | --   | --   | --   | --   | --   | --   | --  |
 | 01G8NKVZS8ZK545XV7TP05WE5B | 2022-07-23 15:27:39.574408 | 2022-07-23 15:27:39.593388 | Tesla Model 3 | 1 | demo | demo |
 
 > Did you notice that all attributes end with an underscore (`_`). This is done to give unique names to the columns in the table that do not interfere with the matching specified attribute names. 
-> 
-> Did you also notice that GEARS has added a couple of extra columns. `ID_` is a value to uniquely identify each row in a table. The columns `CREATED_AT_`, `MODIFIED_AT_`, `CREATOR_ID_` and `MODIFIER_ID_` match with the automatically added attributes `created_at`, `modified_at`, `CREATOR` and `MODIFIER` which I already talked about in previously in this page (under [4. Take a look at the resulting diagrams](#4-take-a-look-at-the-resulting-diagrams)). 
 
-Congratulations, you have not only created your first functioning application, you have also just proved it has produced the required end result that you have specified. Let's tidy up and commit your first working app to the central Git repository. 
+> Did you also notice that GEARS has added a couple of extra columns. **ID_** is a value to uniquely identify each row in a table. The columns **CREATED_AT_**, **MODIFIED_AT_**, **CREATOR_ID_** and **MODIFIER_ID_** match with the automatically added attributes **created_at**, **modified_at**, **CREATOR** and **MODIFIER** which I already talked about in previously in this page (under [4. Take a look at the resulting diagrams](#4-take-a-look-at-the-resulting-diagrams)). 
+
+Congratulations, you have not only created your first functioning application, you have also just proved it has produced the required end result that you have specified. Let's tidy up and commit your first working app to the central Git repository.
+
 
 # 9. Tidy up and commit your work to central Git repository
 

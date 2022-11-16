@@ -23,6 +23,7 @@ During the installation of OpenJDK you must choose the options **Add to PATH**, 
 - **Visual Studio code (VS code)**: click https://code.visualstudio.com/download. Download the **User installer 64 bit** and do a standard installation, but during this standard installation also check both **Add "Open with Code** actions.
 - **GEARS Language Support**: click https://marketplace.visualstudio.com/items?itemName=edwin-hendriks.vscode-gears. Then click the **Install** button. The first time you do this it will inform you that you need VS Code. You can simply acknowledge that message and continue. Next click the button **Open Visual Studio Code** to complete the installation.
 - **GEARS tools**: which is the **Generator** (`gears-generator-assembly-1.6.6.jar`) and the **Scenario runner** (`gears-runner-assembly-0.22.jar`). These .jar files should be on your computer somewhere. We will be assuming in a folder called `C:\XLRIT\GEARS`. These jar files cannot be found on the internet but must be given to you by someone of XLRIT. 
+- **DBeaver**: which is a really good free to use database tool. Click https://dbeaver.io/download/ and download and install **DBeaver Community** edition. 
 
 # (Windows Only) Choose CMD as Terminal in VS Code
 
