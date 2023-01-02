@@ -45,7 +45,6 @@ details:
         fields:
           - key:   modified_at
             path:  modified_at
-            
             label: Changed at
           - key:   delivery_address
             path:  delivery_address

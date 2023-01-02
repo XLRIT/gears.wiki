@@ -134,7 +134,7 @@ This could either be a simply typo, but it could also simply mean that you inten
     Order product.sn:7:5:     one ORDER in ORDERS is created with:
                               ^
 ```
-All fields in the LDM are considered required by default and you have to explicitly mark them as optional if you want the ability to leave them empty. So you could solve this by restoring that line again, but you can also mark that attribute as optional in the `LDM.sn`. Let do that:
+All fields in the LDM are considered required by default and you have to explicitly mark them as optional if you want the ability to leave them empty. So you could solve this by restoring that line again, but you can also mark that attribute as optional in the `LDM.sn`. Lets do that:
 
 3. In the file `LDM.sn` change the following line:
 ```

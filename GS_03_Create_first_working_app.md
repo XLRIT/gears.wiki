@@ -248,7 +248,7 @@ Congratulations, you have not only created your first functioning application, y
 
 # 9. Tidy up and commit your work to central Git repository
 
-You've created something, and proved it works as expected. That is most often THE moment to commit your work and push it to the central Git repository. Let do that now:
+You've created something, and proved it works as expected. That is most often THE moment to commit your work and push it to the central Git repository. Lets do that now:
 
 Back in VS code there are still some things up and running that (because you are done) are still there or even still running. Let's tidy those up one by one. 
 

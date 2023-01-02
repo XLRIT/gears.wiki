@@ -168,9 +168,9 @@ Pretty straight forward right. Now let's take a look at the database, because th
 
 ![](img/2022-07-24-15-27-40.png) ![](img/2022-07-24-15-27-58.png) ![](img/2022-07-24-15-28-11.png)
 
-Why 3 tables you wonder? Well this is because you only defined a relational attribute from ORDERS to ORDER_LINES but not the other way around. GEARS therefore does not know if one ORDER_LINE always has just one ORDER or multiple ORDERS. To be safe, GEARS assumes it could also be multiple and therefore creates an extra table called `GS_ORDER_LINES` that enables what we call a  _many to many_ relationship. Let's take a look at the content of all tables but especially that extra table.
+Why 3 tables you wonder? Well this is because you only defined a relational attribute from ORDERS to ORDER_LINES but not the other way around. GEARS therefore does not know if one ORDER_LINE always has just one ORDER or multiple ORDERS. To be safe, GEARS assumes it could also be multiple and therefore creates an extra table called `GS_ORDER_LINE` that enables what we call a  _many to many_ relationship. Let's take a look at the content of all tables but especially that extra table.
 
-6. Do a `SELECT * FROM GS_ORDER_LINES` to show the content of that extra table. It should look a bit like this:
+6. Do a `SELECT * FROM GS_ORDER_LINE` to show the content of that extra table. It should look a bit like this:
 
 | ORDER_ID_   | LINES_ID_   |
 | --   | --   |
@@ -254,20 +254,20 @@ One big problem is that we do not yet have a list of products to choose from. Th
 
 This means our list of products to choose from is empty. Notice the **Edit** button. 
 
-3. Click on it and click on the little green ➕ icon to add rows and ✔️ to save them. Let's add some rows (a.k.a. records) until the result looks like this:
+3. Click on the Edit button and click on the little green ➕ icon to add rows (a.k.a. "records"). Then fill each row in as in the screen below and click ✔️ to save each row:
 
 ![](img/2022-07-24-18-29-23.png)
 
 You have probably noticed the `CREATED_AT_`, `MODIFIED_AT_`, `CREATOR_ID_` and `MODIFIER_ID_` columns before. These are added by GEARS by default and hold information on who created/modifies records and when that happens. These are automatically filled by GEARS so we do not need to worry about them. You can simply fill them with `null` which represents these optional fields are not filled in (yet).
 
-4. Let test the application and try to fill in the form for the process Order product. You will notice that things look a bit different now:
+4. Let's go back to the application and try to fill in the form for the process Order product. You will notice that things look a bit different now:
 
 ![](img/2022-07-24-18-36-37.png)
 
 You can still enter the name of a product to search for it, but you can only choose from the list of products that are in the database. Each product also shows the price. 
 
 5. Order at least 2 products and submit the form.
-6. Investigate the database to see the result. The most profound change should be in the table `GS_ORDER_LINES`. It should look a bit like this:
+6. Investigate the database to see the result. The most profound change should be in the table `GS_ORDER_LINE`. It should look a bit like this:
 
 | ID_   | CREATED_AT_   | MODIFIED_AT_   | QUANTITY_   | CREATOR_ID_   | MODIFIER_ID_   | ORDER_ID_   | PRODUCT_ID_   |
 | --   | --   | --   | --   | --   | --   | --   | --   |
