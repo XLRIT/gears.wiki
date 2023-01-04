@@ -89,7 +89,7 @@ Now you have specified an order list as well as an order detail screen. But we a
     },
     {
       "key":        "list.orders",
-      "ref":        "list:orders",
+      "ref":        "list:my_orders",
       "label":      "Orders",
       "icon":       "ShoppingBasketTwoTone",
       "activeIcon": "ShoppingBasket"
@@ -102,7 +102,7 @@ Of course I will give some explanation here as well:
 |`"key":  "process.start", `              |This key is part of the default start functionality and should not be renamed
 |`"ref":  "default:start"`                |This is a reference to this default start functionality
 |`"key":        "list.orders", `          |This key you can name yourself as long as it is unique
-|`"ref":        "list:orders", `          |This is a reference to the list with the key `orders` (as defined by yourself in the `orders.yml` file)
+|`"ref":        "list:my_orders", `       |This is a reference to the list with the key `my_orders` (as defined by yourself in the `orders.yml` file)
 |`"label":      "Orders",`                |Menu name as shown in the application
 |`"icon":       "ShoppingBasketTwoTone", `|Icon name as can be found under https://mui.com/material-ui/material-icons/. For example: <br> ![](img/2022-08-10-16-37-51.png). <br> Click on the icon,  then on name of icon to copy it so you can use it here: <br> ![](img/2022-08-10-16-41-13.png)
 |`"activeIcon": "ShoppingBasket" `        |Dito. Tip: use an icon that is the same but with a darker filling. For instance like this: ![](img/2022-08-10-16-44-59.png)
