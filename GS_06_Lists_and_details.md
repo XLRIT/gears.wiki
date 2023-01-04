@@ -21,10 +21,10 @@ We can now specifiy a lot of functionality at once, all based on the specificati
 2. In that `defs` folder create a new file called `orders.yml` and fill it with the following content:
 ```yml
 lists:
-  - key:    my_orders 
+  - key:    orders 
     entity: ORDER
     detail: order
-    label:  My orders
+    label:  Orders
     filter: CREATOR == current_user()
     fields:
       - key:   modified_at
@@ -68,7 +68,7 @@ It's all pretty straight forward but some explanation is required:
 |Line                      |Explanation
 |----                      |-----------
 |`lists:`                  |Start of specifications of lists
-|`- key:    my_orders`     |Unique name for this item. In this case a unique name for this list. Note that keys for items under `fields` currently cannot contain periods, so we use underscores.
+|`- key:    orders`     |Unique name for this item. In this case a unique name for this list. Note that keys for items under `fields` currently cannot contain periods, so we use underscores.
 |`entity: ORDER `          |Single name of the entity (as in `LDM.sn`)
 |`detail: order `          |A reference to the `key` of the detail screen that will be opened if the users clicks on a row in this list.
 |`label:  My orders`       |Name of the list as will be shown in the app
@@ -89,7 +89,7 @@ Now you have specified an order list as well as an order detail screen. But we a
     },
     {
       "key":        "list.orders",
-      "ref":        "list:my_orders",
+      "ref":        "list:orders",
       "label":      "Orders",
       "icon":       "ShoppingBasketTwoTone",
       "activeIcon": "ShoppingBasket"
@@ -102,7 +102,7 @@ Of course I will give some explanation here as well:
 |`"key":  "process.start", `              |This key is part of the default start functionality and should not be renamed
 |`"ref":  "default:start"`                |This is a reference to this default start functionality
 |`"key":        "list.orders", `          |This key you can name yourself as long as it is unique
-|`"ref":        "list:my_orders", `       |This is a reference to the list with the key `my_orders` (as defined by yourself in the `orders.yml` file)
+|`"ref":        "list:orders", `       |This is a reference to the list with the key `orders` (as defined by yourself in the `orders.yml` file)
 |`"label":      "Orders",`                |Menu name as shown in the application
 |`"icon":       "ShoppingBasketTwoTone", `|Icon name as can be found under https://mui.com/material-ui/material-icons/. For example: <br> ![](img/2022-08-10-16-37-51.png). <br> Click on the icon,  then on name of icon to copy it so you can use it here: <br> ![](img/2022-08-10-16-41-13.png)
 |`"activeIcon": "ShoppingBasket" `        |Dito. Tip: use an icon that is the same but with a darker filling. For instance like this: ![](img/2022-08-10-16-44-59.png)
