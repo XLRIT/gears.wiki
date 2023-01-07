@@ -224,7 +224,7 @@ Here is the explanation of the things that are new (the `links:` part):
 
 > **SNEL** stands for SMART Notation Expression Language. Currently that is a subset SMART notation expressions you can use to specify values with. We'll explain and start using more of that later.
 
-2. In file `menu.json` add the following between the last `}' and before the last `]`:
+2. In file `menu.json` add the following between the last `}` and before the last `]`:
 ```json
     ,
     {
