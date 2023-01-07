@@ -145,7 +145,7 @@ As you can see, the user **admin** is also able to see the list of all orders. O
 |`menu.json` |`"ref":        "list:orders",`|`"ref":        "list:my_orders",`
 |`menu.json` |`"label":      "Orders",`     |`"label":      "My orders",`
 
-5. Under the line you just changed add the following new line:
+1. In `order.yml` under ``label:  My orders`` add the following new line:
 ```yml
     filter: CREATOR == current_user()
 ```
