@@ -180,4 +180,6 @@ We can of cours change the type of this attribute from number to text by changin
 
 Many more errors can occur and in the rest of this getting started we will try to cause some more complicated ones as well. But for now, the most common you have seen, and you also know how to solve them, or let XLRIT solve them 😉.
 
+However, resolving errors is often tricky and requires experience to resolve them. I therefore want to ask you to first follow the next parts of the Getting Started to the letter, and after you've made something work start to try to break things by making small changes to the files you create that should make it break and then see what happens. Discover where it breaks, what error do you get, try to understand why it gives that error, and if you do not understand, simply ask an expert why. Also, sometimes you will make a change that you think should result in an error, but it doesn't. Then ask yourself why it does NOT break. And once again: if you are not sure, you can simply ask an expert. We are happy to help. 
+
 Next, let's add more and more functionality to this little webshop until it becomes not so little anymore. Next up is [Adding multiple results at once](./Add%20multiple%20results%20at%20once.md).

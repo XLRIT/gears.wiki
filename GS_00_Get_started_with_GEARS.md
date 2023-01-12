@@ -38,7 +38,9 @@ flowchart LR
   style Requirements fill:#f00,stroke:#000,stroke-width:4px,color:#fff
 ```
 
-With this document I will help you to creating working software solutions with GEARS. We are going to learn by doing. So for the most part I will explain what you need to do and sometimes what you need to know. But you will have to do the learning. So don't just execute what I tell you to do, but really understand what is going on and learn from it in such a way that you can do it again when you create all sorts of different software solutions. Note that I will not explain the basics of how to use, install tools on your computer and how to configure it. You should either already know that already or search for how to do that on the internet.
+With this document I will help you to creating working software solutions with GEARS. We are going to learn by doing. So for the most part I will explain what you need to do and sometimes what you need to know. But you will have to do the learning. So don't just execute what I tell you to do, but really understand what is going on and learn from it in such a way that you can do it again when you create all sorts of different software solutions. Also try to make small changes to the software your create. It is a great way to learn it even better. 
+
+Of course I will not explain the basics of how to use your computer, install tools on your computer and how to configure it. You should either already know that already, search for how to do that on the internet or ask somebody to help you. 
 
 So let's get started 😀.
 

@@ -99,10 +99,11 @@ All errors should be gone now. Time to create a DOCX template.
 I assume that you know how to create a MS Word document using MS Word, so no explanation about that. Here is what you need to do:
 
 1. Create a subfolder called `templates` in the folder `resources`. 
-2. Create a MS Word document called `invoice.docx` in this `templates` folder that looks a bit like this but leave out the parts that start with **<<** and end with **>>**. Those are **Merge Fields** and I'll explain how to add these in the next steps:
+2. Create a MS Word document called `invoice.docx` in this `templates` folder that looks a bit like this but DO NOT yet add the **Merge Fields** (the parts between « and »). We'll add those in the next step.
+
 ![](img/2022-10-20-14-23-08.png)
 
-2. For every merge field:
+3. For every **Merge Field** you need to add do the following:
     - Put the cursor at the location you want
     - Click menu **Insert \ Quick Parts \ Field**.
     - Under **Field names** choose **MergeField**.
