@@ -175,7 +175,7 @@ Old | New | Explanation
 "to currency {c}" =
     to_text(c, '€ #,###','NL')
 ```
-3. Do **GEARS: Run application** and a **GEARS:Load data** and execute the process **Order products**.
+3. Do a **GEARS: Generate**, **GEARS: Run application** and a **GEARS:Load data** and execute the process **Order products**.
 4. Click menu **Documents** an click on the extra document that should be created just now.
 
 The resulting document should now look a bit like this:
