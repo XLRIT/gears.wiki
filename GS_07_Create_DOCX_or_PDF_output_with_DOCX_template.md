@@ -66,13 +66,13 @@ Line | Explanation
  `title      = 'Invoice for {CUSTOMER.full_name} - {ORDER.created_at}'`| Here you specify what the title is of this document as it will be shown in the application. This is also the first time you are using curly braces `{..}`. These are placeholders. In the application all placeholders are replaced with the value you specify inside of those placeholders. This example has 2 placeholders. </br> The first will be replace by the actual value of the `CUSTOMER.full_name`. The `CUSTOMER` refers to the actual `USER` that gave the input when you specified previously with`input from CUSTOMER`. </br> The second will be replaced by `ORDER.created_at`. The `ORDER` refers to the created order you specified previously with `one ORDER in ORDERS is created with:` previously.
  `filename   = 'Invoice for {CUSTOMER.full_name} - {ORDER.created_at}.pdf'`| The filename when you download this document from the application.
  `template   = '/templates/invoice.docx'`| A link from the `resources` folder to the template you wil be using to create this document, which will be explained later.
- `parameters = "invoice information"`| This is the start of the specs that define the information that should be in the document. 
- ` buyer_name:   CUSTOMER.full_name,`| Every piece information in the document should have a name (also called a **key**) and a **value**. Left of the `:` is the name (in this example `buyer_name`) and to the right is the specification of the value (in this example `CUSTOMER.full_name`).
- ` lines:        "ordered products information"`| A piece of information can also be a list. When it is a list, we often use definition titles for that (as you have used previously).
+ `parameters = "invoice information"`| This is the start of the specs that define the information that should be in the document. We often use tuples for that, which are a set of key:value combinations, in which the key is just a name and the value can be any value ranging from text, date values to list. Below are examples of both. 
+ ` buyer_name:   CUSTOMER.full_name,`| all information needed in the document is defined in a tuple, which is a set of key:value pairs. This is the first key:value pair. Left of the `:` is the name of the key (in this example `buyer_name`) and to the right is the specification of the value (in this example `CUSTOMER.full_name`).
+ ` lines:        "ordered products information"`| A value in a tuple can also be a list. When it is a list, we often use definition titles for that which you have used before. In this example the definition of that list is `"ordered products information"`.
  `for each L in ORDER.LINES:`| This specifies a list based on all `ORDER.LINES` (so all LINES of the one ORDER that this process has created). Each of these `ORDER.LINES` you called `L` so you can refer to it when you build op this list in the rest of this specification.
  `name:     L.PRODUCT.name,`| when building up the information inside this list, you can use the same **key** **value** trick we used earlier. In this example the **key** you called `name` and the value you specified as `L.PRODUCT.name` which is the `name` of the `PRODUCT` of this `L`.
 
-3. Do a **GEARS: Generate**.
+1. Do a **GEARS: Generate**.
 
 This should produce 2 errors: 
 * `type ORDER has no attribute 'total'`
