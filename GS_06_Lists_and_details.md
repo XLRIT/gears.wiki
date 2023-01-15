@@ -217,7 +217,7 @@ Here is the explanation of the things that are new (the `links:` part):
 |`fill:`                                              |Start of how the first form of the process will be filled.
 |`deliveryAddress: "'Some example address'"`          |Fills field `delivery_address` (but in camelCase, so `deliveryAddress`) with the value that comes forth when executing the **SNEL** expression that is between double quotes (`"..."`). In this case a simple text value `'Some example address'`.
 |`lines:`                                             |fills field `LINES` in `Order products.sn`) (but in camel case, so `lines`).
-|`- product: "id"`                                    |Because `lines` is a list, we can provide a list, so indented one level deeper and starting with a hypen (`-`) then followed by the name of the attribute to fill. In this case `product` which in turn is by executing a **SNEL** expression. In this case `id`. This `id` in turn refers to a default attributes that GEARS creates (as described in [GS_03_Create_first_working_app](./03_Create_first_working_app.md)). Attributes that result in a drowdown list box in the app, should always be filled with `id`'s.
+|`- product: "id"`                                    |Because `lines` is a list, we can provide a list, so indented one level deeper and starting with a hypen (`-`) then followed by the name of the attribute to fill. In this case `product` which in turn is by executing a **SNEL** expression. In this case `id`. This `id` in turn refers to a default attributes that GEARS creates (as described in [GS_03_Create_first_working_app](GS_03_Create_first_working_app)). Attributes that result in a drowdown list box in the app, should always be filled with `id`'s.
 |&nbsp; &nbsp; `quantity: "1"` |quantity will simply be filled with the value `1`.
 |`- product: "id"` <br> &nbsp; &nbsp; `quantity: "2"`|This will add another entry of the same product but with quantity `2`.
 
@@ -269,7 +269,7 @@ Congratulations. You have now added a lllllllot of functionality just by adding 
 
 # 5. Tidy up and commit/sync your work
 
-Same as you did at the end of [](./03_Create_first_working_app.md) but in short:
+Same as you did at the end of [GS_03_Create_first_working_app](GS_03_Create_first_working_app) but in short:
 1. Kill all tasks
 2. Give your work a good commit message
 3. Click the blue **Commit** button
@@ -281,7 +281,7 @@ In your school system it is time to add a list and detail screen for **Special c
 
 ## 6.1. Situation: You already have a process to Enlist in special courses
 
-You should already have a process to enlist in special courses because you made as part of the assignment in [](./05_Create_multiple_results.md).
+You should already have a process to enlist in special courses because you made as part of the assignment in [GS_05_Create_multiple_results](GS_05_Create_multiple_results).
 ## 6.2. Assignment: Create a list and detail for this and add a link
 
 Go ahead and:

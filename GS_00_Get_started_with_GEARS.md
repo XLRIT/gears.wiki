@@ -46,17 +46,17 @@ So let's get started 😀.
 
 # 3. How to arrange pre-requisites
 
-Follow these instructions to arrange all the things you need to start developing software with GEARS: [GS_01_Arrange_pre-requisites](GS_01_Arrange_pre-requisites.md)
+Follow these instructions to arrange all the things you need to start developing software with GEARS: [GS_01_Arrange_pre-requisites](GS_01_Arrange_pre-requisites)
 
 # 4. Set up your first project
 
-Follow these instructions to set up your first project: [GS_02_Set_up_your_project](GS_02_Set_up_your_project.md)
+Follow these instructions to set up your first project: [GS_02_Set_up_your_project](GS_02_Set_up_your_project)
 
 # 5. Create software using GEARS
 
 This chapter contains links to instructions that will explain how to create software with GEARS. Each link build upon the previous. You therefore have to do them in this order:
 
-1. [GS_03_Create_first_working_app](GS_03_Create_first_working_app.md)
-2. [GS_04_Try_to_break_things](GS_04_Try_to_break_things.md)
-3. [GS_05_Create_multiple_results](GS_05_Create_multiple_results.md)
-4. [GS_06_Lists_and_details](GS_06_Lists_and_details.md)
+1. [GS_03_Create_first_working_app](GS_03_Create_first_working_app)
+2. [GS_04_Try_to_break_things](GS_04_Try_to_break_things)
+3. [GS_05_Create_multiple_results](GS_05_Create_multiple_results)
+4. [GS_06_Lists_and_details](GS_06_Lists_and_details)

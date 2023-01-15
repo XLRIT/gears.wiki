@@ -48,7 +48,7 @@ This refers to the value of `PRODUCT.price` before it was changed by this proces
 
 5. Do a **GEARS: Generate**, **GEARS: Run Application**, **GEARS: Load data** and run the process `Increase prices automatically`.
 
-You will so that you can not run the process. That is because we forgot to add the `product_manager` role to the test data and also assign somebody to that role. You have done a similar thing already as part of [GS_03_Create_first_working_app](GS_03_Create_first_working_app.md) when you added the `customer` role and assigned user `demo` to it. 
+You will so that you can not run the process. That is because we forgot to add the `product_manager` role to the test data and also assign somebody to that role. You have done a similar thing already as part of [GS_03_Create_first_working_app](GS_03_Create_first_working_app) when you added the `customer` role and assigned user `demo` to it. 
 
 6. Do that now.
 7. Do a **GEARS: Run Application**, **GEARS: Load data** and run the process `Increase prices automatically`.

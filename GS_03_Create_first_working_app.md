@@ -83,7 +83,7 @@ Let's explain the different lines and what the effect of each line will have in 
 |Line                       |Explanation|
 |----                       |-----------|
 |`reusable definitions`     | This is just saying that this files contains things we want to reuse across different other specifications. |
-|`ORDER in ORDERS =`        | This specifies the entity type name (in single) and the entity name (in plural). In the database of your application a table called `GS_ORDERS` will be created that will store all the orders of your application. Why the `GS_` prefix you wonder? Well if you remember during [Setting up your project](./02_Set_up_your_project.md) you created a file called `gears.json` and it contained a line with `"tableNamePrefix": "GS"`. It was just an abreviation for **G**etting **S**tarted (the name of your project) and it instructed GEARS to create tables for your entities and those tables will all start with. Well now you know what it does. |
+|`ORDER in ORDERS =`        | This specifies the entity type name (in single) and the entity name (in plural). In the database of your application a table called `GS_ORDERS` will be created that will store all the orders of your application. Why the `GS_` prefix you wonder? Well if you remember during [Setting up your project](GS_02_Set_up_your_project) you created a file called `gears.json` and it contained a line with `"tableNamePrefix": "GS"`. It was just an abreviation for **G**etting **S**tarted (the name of your project) and it instructed GEARS to create tables for your entities and those tables will all start with. Well now you know what it does. |
 |`product_name : text`  | This specifies that `ORDERS` wil have an attribute called `product_name` and it will hold a textual value. |
 |`quantity     : number`| Similar but then an attribute called `quantity` and it will hold a numeric value (e.g. 1, 2, 3, etc). |
 
@@ -159,7 +159,7 @@ Now it is time to try out your first application, for the very first time:
 
 ![](img/2022-07-22-16-55-38.png)
 
-> Can you remember setting `create-demo-users:  true` in file `application.yml` which you setup during [Set up your project](./02_Set_up_your_project.md). This setting is the reason why this `demo` user is created automatically. Of course we should never turn on this setting when this application is deployed for many to use. That is why you need remove this setting before you do that. 
+> Can you remember setting `create-demo-users:  true` in file `application.yml` which you setup during [Set up your project](GS_02_Set_up_your_project). This setting is the reason why this `demo` user is created automatically. Of course we should never turn on this setting when this application is deployed for many to use. That is why you need remove this setting before you do that. 
 
 Note that if you click on menu **Start** there is nothing to start. That is because user `demo` does not have the role `CUSTOMER`. 
 
@@ -228,7 +228,7 @@ In the left side of DBeaver you now should have a new database connection called
 
 ![](img/2022-11-16-13-24-10.png)
 
-There are quite a lot of tables and many provide all sorts of functionality out of the box for any GEARS application. But you are of course interested in the tables that start with that prefix. Can you remember the (getting started) `GS` prefix which you specified during [](./02_Set_up_your_project.md)? 
+There are quite a lot of tables and many provide all sorts of functionality out of the box for any GEARS application. But you are of course interested in the tables that start with that prefix. Can you remember the (getting started) `GS` prefix which you specified during [GS_02_Set_up_your_project](GS_02_Set_up_your_project)? 
 
 5. In the left pane search for the table called GS_ORDER. Right click on it and choose **View table (F4)**. 
 6. In the right pane click tab **Data**:
@@ -285,7 +285,7 @@ git config --global user.email "YOUR_EMAIL_ADDRESS"
 
 8. Click that **Sync Changes** button. 
 
-As you guessed it, this button both pushes your changes to the central repository, but it also pulls changes that others have made to that central repository back to your local computer. This makes it a really nice way of working together on one project. If you are interested in a good approach on how to work together on one project using Git, you can read [](../Working%20together%20using%20git.md).
+As you guessed it, this button both pushes your changes to the central repository, but it also pulls changes that others have made to that central repository back to your local computer. This makes it a really nice way of working together on one project. If you are interested in a good approach on how to work together on one project using Git, you can read [Working-together-using-git](Working-together-using-git).
 
 Maybe as a last nice thing to see is that your files are now actually available and viewable on the central Git repository (also called "the remote") via a webpage. There is a short cut to that location on the web. Just click the Open Repository on Remote icon (red arrow):
 

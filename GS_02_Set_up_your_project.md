@@ -125,7 +125,7 @@ spring:
                                                                                  
                                                                               
 ```
-You can jump into more info about these files which can be found in [configure GEARS generator](../Configure%20GEARS%20generator.md) but you can also continue this "Getting started" in which all of these things will be explained.
+You can jump into more info about these files which can be found in [Configure GEARS generator](Configure%20GEARS%20generator) but you can also continue this "Getting started" in which all of these things will be explained.
 
 And for those that are a bit lazy: here is a script you can copy paste in a (git) bash terminal (which you can open from VS Code with **F1 -> Terminal: Create New Terminal (with Profile)** and choose **Git Bash**):
 ```bash

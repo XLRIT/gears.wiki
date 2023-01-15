@@ -191,7 +191,7 @@ But if a client is hellbound on a document having exact measurements with millim
 
 # 7. Tidy up and commit/sync your work
 
-Same as you did at the end of [](./03_Create_first_working_app.md) but in short:
+Same as you did at the end of [GS_03_Create_first_working_app](GS_03_Create_first_working_app) but in short:
 1. Kill all tasks
 2. Give your work a good commit message
 3. Click the blue **Commit** button
@@ -203,7 +203,7 @@ Let's expand an existing process to also produce a nice PDF document as proof th
 
 ## 8.1. Situation: You already have a process to Enlist in special courses
 
-You should already have a process to enlist in special courses as yoou created in the assignment [](./05_Create_multiple_results.md).
+You should already have a process to enlist in special courses as yoou created in the assignment [GS_05_Create_multiple_results](GS_05_Create_multiple_results).
 
 ## 8.2. Assignment: Create a list and detail for this and add a link
 

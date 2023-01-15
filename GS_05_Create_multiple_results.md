@@ -63,7 +63,7 @@ Of course if you think about it logically, it was simply a copy paste error and 
 
 As you can see the process now starts with just one role that simply has to enter both a product name as well as a quantity.
 
-Can you guess what this first form will look like? You can try it out if you like by doing a **GEARS:Run Application**, a **GEARS:Load data** and then try out the application as you did in [](./03_Create_first_working_app.md).
+Can you guess what this first form will look like? You can try it out if you like by doing a **GEARS:Run Application**, a **GEARS:Load data** and then try out the application as you did in [GS_03_Create_first_working_app](GS_03_Create_first_working_app).
 
 > Note that if you already have an active **GEARS:Run Application** task, you need to first kill it with the little trash icon. I will not explicitly repeat that you need to do that, so please remember to first kill the **GEARS:Run Application** task before you restart it!! 
 
@@ -85,13 +85,13 @@ to
 
 In the diagram there are only small differences versus the previous diagram. Notice the extra `ORDER*:`? This indicates multiple ORDER(s) will be created instead of just one. The effect on the form is more profound:
 
-3. Do a **GEARS:Run Application**, a **GEARS:Load data** and then try out the application as you did in [](./03_Create_first_working_app.md). Try to order 3 different types of products with different quantities. The form should then look a bit like this:
+3. Do a **GEARS:Run Application**, a **GEARS:Load data** and then try out the application as you did in [GS_03_Create_first_working_app](GS_03_Create_first_working_app). Try to order 3 different types of products with different quantities. The form should then look a bit like this:
 
 ![](img/2022-07-24-14-13-08.png)
 
 GEARS has added all sorts of standard functionality for you such as adding a line (red arrow), copy a line including the values you already entered in it (blue arrow) and deleting a line (green arrow). With the check boxes you can select multiple lines. Copy and Delete will appear so you can copy/delete all selected lines at once. Besides that standard validations are added to see if required fields are entered and if they are entered with the right values. 
 
-4. Click **Submit** and check the content of the database as you did in [](./03_Create_first_working_app.md). The result should look a bit like this:
+4. Click **Submit** and check the content of the database as you did in [GS_03_Create_first_working_app](GS_03_Create_first_working_app). The result should look a bit like this:
 
 |ID_       |CREATED_AT_               |MODIFIED_AT_              |PRODUCT_NAME_     |QUANTITY_|CREATOR_ID_|MODIFIER_ID_|
 |--        |--                        |--                        |--                |--       |--         |--          |
@@ -162,7 +162,7 @@ Here is the explanation of the things that have changed:
 
 Pretty straight forward right. Now let's take a look at the database, because there things have happened that you may not have expected:
 
-4. Click **Submit** and check the content of the database as you did in [](./03_Create_first_working_app.md). 
+4. Click **Submit** and check the content of the database as you did in [GS_03_Create_first_working_app](GS_03_Create_first_working_app). 
 
 5. In the database in the left pane click on the little plus sign of each table that starts with **GS_**. There should be 3 and each should look like this:
 
@@ -187,7 +187,7 @@ However, if you think about it, one order line can of course only be part of one
     ORDER        : ORDER optional
 ```
 You just added a relational attribute from ORDER_LINES to ORDER. Let's see what happens when you generate this.
-8. Do a **GEARS:Generate** and a **GEARS:Show Diagrams** and take a look at the **<u>Project Diagrams</u>**. Do you remember from [GS_03_Create_first_working_app](./03_Create_first_working_app.md) that the entities you specifiy are blue? They should now look like this:
+8. Do a **GEARS:Generate** and a **GEARS:Show Diagrams** and take a look at the **<u>Project Diagrams</u>**. Do you remember from [GS_03_Create_first_working_app](GS_03_Create_first_working_app) that the entities you specifiy are blue? They should now look like this:
 
 ![](img/2022-07-24-16-04-54.png)
 
@@ -301,7 +301,7 @@ You just succesfully added those products in the product list. Killing the appli
 
 # 8. Tidy up and commit/sync your work
 
-Same as you did at the end of [](./03_Create_first_working_app.md) but in short:
+Same as you did at the end of [GS_03_Create_first_working_app](GS_03_Create_first_working_app) but in short:
 1. Kill all tasks
 2. Give your work a good commit message
 3. Click the blue **Commit** button

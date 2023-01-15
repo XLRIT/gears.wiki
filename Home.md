@@ -13,7 +13,7 @@ This page explains how to configure, create, run and use the GEARS generated app
 
 # 2. How to get started
 
-When you are new to using GEARS you first need to get started. This is described in [How to get started with GEARS](how_to_get_started/00_How_to_get_started_with_GEARS.md). There you will learn how to arrange pre-requisites, setup your first project and develop software using GEARS. 
+When you are new to using GEARS you first need to get started. This is described in [GS_00_Get_started_with_GEARS](GS_00_Get_started_with_GEARS). There you will learn how to arrange pre-requisites, setup your first project and develop software using GEARS. 
 
 # 3. How to configure GEARS and the generated application
 
