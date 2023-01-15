@@ -116,14 +116,11 @@ For easy copy paste this is a full list of the values to copy paste into **Field
 Field name | Explanation
 ---------- | -----------
 `$buyer_name` | You can refer to a piece of information by putting `$` followed by the **key** of that piece of information as you specified it in the previous chapter. In this example the key is `buyer_name`. 
-`$date_ordered` | ditto
-`@before-row#foreach($l in $lines)` | This is the start of a repetition. In this example `$lines` refers to the **key** `lines` from the `.sn` file. As this is a repetition, this **key** must contain a list. With the `$l` you create a reference to each item in this list, but one that can be used inside of this document. You can name it
-`$l.name` | With this `l` you can access any **key** that you have specified in this list in the `.sn` file. In this example the **key** name. 
-`$l.price` | ditto
-`$l.quantity` | ditto
-`$l.subtotal` | ditto
+`$date_ordered` | same as for `$buyer_name`.
+`@before-row#foreach($l in $lines)` | This is the start of a repetition. In this example `$lines` refers to the **key** `lines` as specified in the `.sn` file. As this is a repetition, this **key** must contain a list. The `$l` is just a name you give for each item in that list so you can refer to each item from other locations in the document.
+`$l.name`, `$l.price`, `$l.quantity`, `$l.subtotal` | With this `$l` you can access any **key** that you have specified in this list in the `.sn` file. In this example the **key**'s `name`, `price`, `quantity` and `subtotal`. 
 `@after-row#end` | each repetition ends with this merge field.
-`$grand_total` | same as explained for `$buyer_name`
+`$grand_total` | same as for `$buyer_name`.
 
 # 4. Add Documents to the main menu
 
