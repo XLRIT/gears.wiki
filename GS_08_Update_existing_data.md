@@ -40,20 +40,20 @@ Text | Explanation
 
 3. Do a **GEARS: Generate**. It should result in an error `Error in process 'Increase prices automatically': the initial dependency graph contains an unelided cycle`.
 
-This is the first time you come across a "circular dependency" and that is because SMART Notation is a declarative language, in simple terms: it defines the end result of a process and not the steps that are needed to perform this process. This has a lot of benefits, but it also introduces a chicken-and-the-egg problem if you want to use a piece of information that is also being updated in that same end result. In this example the value of `PRODUCT.price` is dependend upon the value of `PRODUCT.price`. . 
+This is the first time you come across a "circular dependency" and that is because SMART Notation is a declarative language. This means it defines the end result of a process and not the steps needed to achieve this end result. This has a lot of benefits, but it also introduces problems such as using a piece of information that is also being updated in that same end result. In this example the value of `PRODUCT.price` that is needed to update the value of the same `PRODUCT.price`.
 
 4. To resolve this simply add the word `current` in front of `PRODUCT.price * 1.1`. 
 
-This defines that you are the PRODUCT.price as it was known before this process has started to run. 
+This refers to the value of `PRODUCT.price` before it was changed by this process. 
 
 5. Do a **GEARS: Generate**, **GEARS: Run Application**, **GEARS: Load data** and run the process `Increase prices automatically`.
 
-You cannot, and that is because we forgot to add the `product_manager` role to the test data and also assign somebody to that role. You have done a similar thing already as part of [GS_03_Create_first_working_app](GS_03_Create_first_working_app.md) when you added the `customer` role and assigned user `demo` to it. 
+You will so that you can not run the process. That is because we forgot to add the `product_manager` role to the test data and also assign somebody to that role. You have done a similar thing already as part of [GS_03_Create_first_working_app](GS_03_Create_first_working_app.md) when you added the `customer` role and assigned user `demo` to it. 
 
 6. Do that now.
 7. Do a **GEARS: Run Application**, **GEARS: Load data** and run the process `Increase prices automatically`.
 
-It will seem like nothing happened. That is because this process does its work completely autonomously, so without needing any input. 
+It will seem like nothing happened. But it did. However, it worked completely autonomously, so without needing any input. Let's check if it actually did anything:
 
 8. In the application open menu **Products** and check the prices. This how it should look like:
 
@@ -109,7 +109,7 @@ The resulting screen should look a bit like this:
 
 # 4. Schedule automatic processes
 
-You can schedule to run processes. For instance every day, week, month, year, etc. at a certain time like for instance 0:00h. The way to do that is described here: [Schedule processes](Schedule%20processes.md).
+You can schedule to run processes. For instance every day, week, month, year, etc. at a certain time like for instance 0:00h. The way to do that is described here: [Schedule processes](Schedule%20processes).
 
 This can be used to for instance update the prices automatically every year at a certain moment in time. For this getting started it is not required to try this out, but we highly recommend you to try it anyway. So, go for it. Try to schedule the `Increase prices automatically` process to say every 1 minutes and see if it actually works. 
 
