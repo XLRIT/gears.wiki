@@ -68,14 +68,13 @@ Connect by | URL
 JDBC URL | `jdbc:h2:tcp://localhost:9092/mem:gears`
 Username | `sa`
 
-3. Finish creating the connection like this:
-      - Click button **Test**
+1. To finish creating the connection you may have to perform these steps: _(if they do not work or are not applicable simply skip them even if they give an error)_:
+      - Click **Test Connection**
       - If you get a message telling you the database driver is not yet downloaded and installed, simply click the **Download** button and once done repeat the **Test**. The connection test should say you are connected
 ![](img/2022-11-16-13-15-27.png)
       - Click buttons **OK** and **Finish**
 
 In the left side of DBeaver you now should have a new database connection called **H2 Embedded V.2**.
-
 
 # 6. Verify if you arranged the pre-requisites
 

@@ -210,6 +210,8 @@ Most of the results are stored in a database. Let's see what was stored:
 
 ![](img/2022-11-16-13-24-10.png)
 
+_If not simply click on ![](img/2023-01-17-18-29-16.png) first and if needed also Right-click on **Tables** and choose **Refresh**._
+
 There are quite a lot of tables and many provide all sorts of functionality out of the box for any GEARS application. But you are of course interested in the tables that start with that prefix. Can you remember the (getting started) `GS` prefix which you specified during [GS_02_Set_up_your_project](GS_02_Set_up_your_project)? 
 
 2. In the left pane search for the table called GS_ORDER. Right click on it and choose **View table (F4)**. 
