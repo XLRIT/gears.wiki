@@ -3,6 +3,7 @@
 - [2. This what you should install:](#2-this-what-you-should-install)
 - [(Windows Only) Choose CMD as Terminal in VS Code](#windows-only-choose-cmd-as-terminal-in-vs-code)
 - [3. Add/Change environment variables:](#3-addchange-environment-variables)
+- [Configure DBeaver](#configure-dbeaver)
 - [4. Verify if you arranged the pre-requisites](#4-verify-if-you-arranged-the-pre-requisites)
 - [5. Get a Git account](#5-get-a-git-account)
 # 2. This what you should install:
@@ -52,6 +53,29 @@ The final step is to add environment variables. You can do that by:
 | **M2_HOME** | change to `C:\apache-maven-3.8.6` |
 | **Path** | Add the following 2 paths: </br> `%JAVA_HOME%\bin` </br> `%M2_HOME%\bin` |
 | **GEARS_RELEASES** | change to `C:\XLRIT\GEARS` |
+
+# Configure DBeaver
+
+1. Open the app **DBeaver**. _If you are asked to create a sample database, you can simply answer **No**_
+2. If you have not yet created a connection to the H2 Database you must create one:
+    - click menu **Database -> New Database Connection**
+    - search for/select **H2 Embedded V.2** and click button **Next**
+    - Set the following fields:
+
+Field | Value
+----- | -----
+Connect by | URL
+JDBC URL | `jdbc:h2:tcp://localhost:9092/mem:gears`
+Username | `sa`
+
+3. Finish creating the connection like this:
+      - Click button **Test**
+      - If you get a message telling you the database driver is not yet downloaded and installed, simply click the **Download** button and once done repeat the **Test**. The connection test should say you are connected
+![](img/2022-11-16-13-15-27.png)
+      - Click buttons **OK** and **Finish**
+
+In the left side of DBeaver you now should have a new database connection called **H2 Embedded V.2**.
+
 
 # 4. Verify if you arranged the pre-requisites
 

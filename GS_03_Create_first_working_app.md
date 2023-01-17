@@ -204,34 +204,16 @@ Great! you have just succesfully created an application that apparently does som
 
 Most of the results are stored in a database. Let's see what was stored:
 
-1. Open DBeaver. 
-2. If you have not yet created a connection to the H2 Database you must create one:
-    - click menu **Database -> New Database Connection**
-    - search for/select **H2 Embedded V.2** and click button **Next**
-    - Set the following fields:
-
-Field | Value
------ | -----
-Connect by | URL
-JDBC URL | `jdbc:h2:tcp://localhost:9092/mem:gears`
-Username | `sa`
-
-3. Finish creating the connection like this:
-      - Click button **Test**
-      - If you get a message telling you the database driver is not yet downloaded and installed, simply click the **Download** button and once done repeat the **Test**. The connection test should say you are connected
-![](img/2022-11-16-13-15-27.png)
-      - Click buttons **OK** and **Finish**
-
-In the left side of DBeaver you now should have a new database connection called **H2 Embedded V.2**.
-
-4. Expand it until you see all tables. It should look like this:
+1. Open the app **DBeaver**
+2. Open the database connection **H2 Embedded V.2**.
+3. Expand it until you see all tables. It should look like this:
 
 ![](img/2022-11-16-13-24-10.png)
 
 There are quite a lot of tables and many provide all sorts of functionality out of the box for any GEARS application. But you are of course interested in the tables that start with that prefix. Can you remember the (getting started) `GS` prefix which you specified during [GS_02_Set_up_your_project](GS_02_Set_up_your_project)? 
 
-5. In the left pane search for the table called GS_ORDER. Right click on it and choose **View table (F4)**. 
-6. In the right pane click tab **Data**:
+2. In the left pane search for the table called GS_ORDER. Right click on it and choose **View table (F4)**. 
+3. In the right pane click tab **Data**:
 
 The content of the table is shown and it should look a bit like this:
 
