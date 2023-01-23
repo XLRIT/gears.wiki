@@ -134,8 +134,8 @@ _What you see is nothing more than a text editor but it also has controls to qui
 
    3. Resolve all conflicts (all colored lines). You can use the **Accept"...** controls that VS Code gives you to quickly accept multiple lines (if you don't what to choose you can choose **Accept Both Changes** _(which is the safest choice because that will keep all changes)_.
    4. Save the file and click on the stage (`+`) icon after the file to stage it.
-   5. Repeat resolving the merge conflicts for all files under Merge Changes.
-   6. You may need to test and/or change the file(s) to make sure that all still works and is as it should be.
+   5. Repeat resolving the merge conflicts for all files under Merge Changes; when there are no more files, click the Continue button. This may cause new files to appear under Merge changes, in which case you have to solve these new conflicts as well.
+   6. When no more new files appear under Merge changes, you may need to test and/or change the file(s) to make sure that all still works and is as it should be.
    7. Click the commit (✔️) icon to the right of **SOURCE CONTROL** to commit this Rebase.
    8. Just close the COMMIT_EDITMSG to complete this rebase for the current commit. _If you have another commit to process and that commit also has merge conflicts, you will get a git error here._
    9. In that case simply repeat resolving the merge conflicts for all files under Merge Changes. _Once you are fully done you should get a **Sync Changes** button. **DON'T PUSH IT!!** but use a "Force push" (as described below)._
