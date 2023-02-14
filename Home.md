@@ -39,12 +39,13 @@ On Windows the best option is probably hMailServer. These are the steps required
 1. Press the Windows Key, type in **Turn Windows Feature on and of** and then turn on **.NET Framework 3.5...**.
 2. Download and install [hMailServer](https://www.hmailserver.com/download).
 3. Open the application **hMailServer Administrator**.
-4. Under **Domains** add a new domain `xlrit.local`.
-5. Under **xlrit.local** click **Accounts** and add a new account `all@xlrit.local` with password `all`.
-6. Click domain **xlrit.local**. Under **Advanced** enter `all@xlrit.local` as the **Catch-all address** email address. 
-7. Under **Settings > Advanced > TCP/IP ports > ...POP3** change **TCP/IP port** to `1110`.
-8. Under the last **Settings > Advanced > TCP/IP ports > ...25 / SMTP** change the **TCP/IP port** to `2525`.
-9. Optionally under **Status** you can check if the server is running, you can **Pause** or **Resume** it and under **Logging** you can view, **Start** and **Stop** logging.
+4. Click **Connect**.
+5. Under **Domains** add a new domain `xlrit.local`.
+6. Under **xlrit.local** click **Accounts** and add a new account `all@xlrit.local` with password `all`.
+7. Click domain **xlrit.local**. Under **Advanced** enter `all@xlrit.local` as the **Catch-all address** email address. 
+8. Under **Settings > Advanced > TCP/IP ports > ...POP3** change **TCP/IP port** to `1110`.
+9. Under the last **Settings > Advanced > TCP/IP ports > ...25 / SMTP** change the **TCP/IP port** to `2525`.
+10. Optionally under **Status** you can check if the server is running, you can **Pause** or **Resume** it and under **Logging** you can view, **Start** and **Stop** logging.
 ## 5.2. Mail server from Docker
 
 On Linux or Mac the easiest solution would be to use our preconfigured mail server. It already has `all@lxlrit.local` configured as the catch all email address.
